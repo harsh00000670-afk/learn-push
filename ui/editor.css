@@ -1,0 +1,240 @@
+/* =========================================
+   🚀 PYLAB IDE - STABLE V1.0 (Layout Fixed)
+   ========================================= */
+
+/* --- 1. BASE LAYOUT (Screen Merge Fix) --- */
+* { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+
+body { 
+    background-color: #1e1e1e; 
+    color: #d4d4d4; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    /* 👇 FIX 1 & 2: Full Screen Lock (No Header Scroll) */
+    height: 100vh; 
+    width: 100vw;
+    display: flex; 
+    flex-direction: column; 
+    overflow: hidden; /* Body scroll band */
+    position: fixed; /* iOS/Android bounce band */
+}
+
+/* --- 2. HEADER (Fixed Top) --- */
+header {
+    height: 50px; 
+    background: #252526; 
+    border-bottom: 1px solid #333;
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 0 15px;
+    
+    /* 👇 FIX: Header kabhi shrink nahi hoga */
+    flex-shrink: 0; 
+    z-index: 1000;
+}
+
+/* Logo Styling */
+.brand { 
+    font-weight: 700; color: #4ec9b0; font-size: 18px; 
+    display: flex; align-items: center; gap: 2px; 
+}
+.logo-box { 
+    width: 28px; height: 28px; 
+    background: linear-gradient(135deg, #4ec9b0, #2e7d32); 
+    color: #fff; border-radius: 6px; 
+    display: flex; align-items: center; justify-content: center; 
+    font-weight: 900; font-size: 16px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.header-right { display: flex; align-items: center; gap: 15px; }
+
+/* Icons */
+.icon-search {
+    width: 16px; height: 16px;
+    border: 2px solid #c9d1d9; border-radius: 50%;
+    position: relative; cursor: pointer;
+}
+.icon-search::after {
+    content: ''; position: absolute; width: 8px; height: 2px; background: #c9d1d9;
+    bottom: -2px; right: -5px; transform: rotate(45deg);
+}
+.icon-menu { display: flex; flex-direction: column; gap: 3px; cursor: pointer; padding: 5px; }
+.dot { width: 4px; height: 4px; background: #c9d1d9; border-radius: 50%; }
+
+/* Dropdown */
+.dropdown-content {
+    display: none; position: absolute; right: 10px; top: 50px;
+    background-color: #1e1e1e; min-width: 200px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.6); border: 1px solid #333;
+    border-radius: 8px; z-index: 2000;
+}
+.dropdown-content.show { display: block; }
+.dropdown-item {
+    padding: 12px 16px; color: #d4d4d4; font-size: 14px;
+    border-bottom: 1px solid #2d2d2d; cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+}
+.dropdown-item:active { background-color: #007acc; }
+
+/* --- 3. TABS --- */
+.tabs { 
+    display: flex; background: #2d2d2d; height: 40px; 
+    border-bottom: 1px solid #1e1e1e; flex-shrink: 0; 
+}
+.tab {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    color: #888; cursor: pointer; border-right: 1px solid #1e1e1e; font-size: 13px;
+    transition: background 0.2s; position: relative;
+}
+.tab.active { background: #1e1e1e; color: #fff; }
+.tab.active::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: #4ec9b0;
+}
+
+/* --- 4. WORKSPACE (The Fix for Merged Screens) --- */
+.workspace { 
+    flex: 1; /* Bachi hui jagah lega */
+    position: relative; 
+    overflow: hidden; 
+    background: #1e1e1e;
+}
+
+/* 👇 CRITICAL FIX: Panels ko ek ke upar ek rakho aur chupao */
+.panel { 
+    position: absolute; 
+    top: 0; left: 0; width: 100%; height: 100%; 
+    display: none; /* Default hidden */
+    background: #1e1e1e; 
+    z-index: 10;
+}
+.panel.active { 
+    display: block; /* Sirf active wala dikhega */
+    z-index: 20;
+}
+
+/* --- 5. EDITOR SCROLL FIX --- */
+.editor-container { height: 100%; width: 100%; position: relative; }
+
+.CodeMirror {
+    height: 100% !important;
+    width: 100% !important;
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    background: #1e1e1e;
+}
+/* Scroll ke liye padding */
+/* --- EDITOR SCROLL FIX (Replace this section) --- */
+
+.CodeMirror-scroll {
+    /* 👇 CRITICAL: Content-box se padding extra add hoti hai */
+    box-sizing: content-box !important; 
+    height: 100% !important;
+    
+    /* 👇 BRAHMASTRA: Itni jagah milegi scroll ke baad */
+    padding-bottom: 300px !important; 
+    
+    overflow-y: scroll !important;
+    margin-right: 0;
+}
+
+/* --- OUTPUT SCROLL FIX (Replace this section) --- */
+
+#console-output {
+    padding: 15px; 
+    font-family: 'Fira Code', monospace; 
+    font-size: 13px;
+    color: #cccccc; 
+    white-space: pre-wrap; 
+    
+    /* Scroll Behavior */
+    overflow-y: auto; 
+    height: 100%;
+    box-sizing: border-box;
+    
+    /* 👇 Fix: Output panel mein bhi niche jagah */
+    padding-bottom: 200px !important;
+}
+
+/* Graph Container (Zoom Ready) */
+#graph-container {
+    display: flex; align-items: center; justify-content: center;
+    height: 100%; width: 100%;
+    background: #2d2d2d;
+    overflow: hidden; 
+    position: relative;
+    touch-action: none; /* 👇 Point 3 Fix: Pinch Zoom ke liye */
+}
+#plot-img {
+    max-width: 95%; max-height: 95%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: none; /* 🔒 Jab tak graph na bane, ye chupa rahega */
+}
+
+.graph-download-btn {
+    position: absolute; top: 20px; right: 20px;
+    background: rgba(0, 0, 0, 0.6); color: white; border: 1px solid #555;
+    padding: 8px 12px; border-radius: 20px; font-size: 12px; cursor: pointer;
+    display: none; /* JS se show hoga */
+}
+
+/* --- 7. LOADERS & MODALS --- */
+#loader-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(30, 30, 30, 0.95);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 500;
+}
+.pacman-holder { position: relative; width: 100px; height: 60px; }
+.pacman {
+  width: 0; height: 0;
+  border-right: 30px solid transparent;
+  border-top: 30px solid #f1c40f;
+  border-left: 30px solid #f1c40f;
+  border-bottom: 30px solid #f1c40f;
+  border-radius: 30px;
+  animation: bite 0.4s infinite; position: absolute; left: 0;
+}
+.pacman-dot {
+    position: absolute; width: 10px; height: 10px; background: #fff; border-radius: 50%;
+    top: 25px; left: 80px; animation: eatDot 0.8s linear infinite;
+}
+@keyframes bite { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(45deg); } }
+@keyframes eatDot { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(-60px); } }
+
+/* FAB Button */
+/* Purana .fab hatao aur ye lagao */
+.fab {
+    position: fixed; /* 🔒 Ab ye screen ke kone mein chipka rahega */
+    bottom: 25px; 
+    right: 25px;
+    width: 60px; height: 60px; 
+    background: #007acc; 
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,122,204,0.5); 
+    cursor: pointer; 
+    z-index: 2000; /* 🔥 Dropdown ke barabar power */
+    border: none;
+    transition: transform 0.2s; /* Click effect */
+}
+.fab:active { transform: scale(0.9); }
+
+.play-icon { 
+    width: 0; height: 0; border-left: 16px solid white; 
+    border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; 
+}
+
+/* Modals */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8); z-index: 3000;
+    display: none; align-items: center; justify-content: center;
+}
+.modal-box {
+    background: #252526; width: 85%; max-width: 350px;
+    padding: 20px; border-radius: 10px; border: 1px solid #4ec9b0; text-align: center;
+}
+.modal-input { width: 100%; padding: 10px; margin-bottom: 15px; background: #1e1e1e; border: 1px solid #444; color: #fff; }
+.modal-btns { display: flex; gap: 10px; justify-content: flex-end; }
+.btn-save { background: #007acc; border: none; color: white; padding: 8px 15px; }
